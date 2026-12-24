@@ -1,0 +1,6 @@
+{
+  "name": "Project Evolve",
+  "description": "A cozy pixel-art gamified personal development, habit challenge tracker, and real-world reward companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

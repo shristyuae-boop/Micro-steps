@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-line: var(--border-line);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+
+  --color-sage: var(--accent-sage);
+  --color-sage-soft: var(--accent-sage-soft);
+  --color-ocean: var(--accent-ocean);
+  --color-ocean-soft: var(--accent-ocean-soft);
+  --color-lavender: var(--accent-lavender);
+  --color-lavender-soft: var(--accent-lavender-soft);
+  --color-honey: var(--accent-honey);
+  --color-honey-soft: var(--accent-honey-soft);
+  --color-coral: var(--accent-coral);
+  --color-coral-soft: var(--accent-coral-soft);
+}
+
+:root {
+  --bg-canvas: #F8F4EC;
+  --bg-surface: #FFFDF9;
+  --bg-surface-muted: #EFE9DC;
+  --border-line: #E8E0D0;
+  --text-ink: #25282D;
+  --text-muted: #6C7179;
+
+  --accent-sage: #44845A;
+  --accent-sage-soft: #E2F2E6;
+  --accent-ocean: #4276A3;
+  --accent-ocean-soft: #E0EEF8;
+  --accent-lavender: #6B5BA6;
+  --accent-lavender-soft: #ECE8F8;
+  --accent-honey: #C28619;
+  --accent-honey-soft: #FCF2D8;
+  --color-blush: #E88791;
+  --accent-coral: #C25850;
+  --accent-coral-soft: #F9E3DF;
+}
+
+.dark {
+  --bg-canvas: #15181E;
+  --bg-surface: #1D2129;
+  --bg-surface-muted: #262B35;
+  --border-line: #2F3542;
+  --text-ink: #F3EFE8;
+  --text-muted: #A3ABB8;
+
+  --accent-sage: #76C992;
+  --accent-sage-soft: #1F3527;
+  --accent-ocean: #7BB6EB;
+  --accent-ocean-soft: #1C2E3F;
+  --accent-lavender: #B6A7F2;
+  --accent-lavender-soft: #2A2540;
+  --accent-honey: #EFC663;
+  --accent-honey-soft: #382F1B;
+  --color-blush: #F099A3;
+  --accent-coral: #EE8A80;
+  --accent-coral-soft: #3A2322;
+}
+
+html, body {
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.soft-card {
+  box-shadow: 0 2px 14px rgba(37, 40, 45, 0.04), 0 1px 2px rgba(37, 40, 45, 0.03);
+}
+
+.dark .soft-card {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Cozy creature & celebration animations (compositor-only: transform & opacity) */
+@keyframes creature-idle {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(-7px) scale(1.02, 0.98); }
+}
+
+@keyframes creature-happy {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+  25% { transform: translateY(-14px) rotate(-3deg) scale(1.04, 0.97); }
+  50% { transform: translateY(0px) rotate(0deg) scale(1.03, 0.95); }
+  75% { transform: translateY(-10px) rotate(3deg) scale(1.04, 0.98); }
+}
+
+@keyframes creature-sleepy {
+  0%, 100% { transform: translateY(0px) scale(1.01, 0.96); }
+  50% { transform: translateY(3px) scale(1.04, 0.92); }
+}
+
+@keyframes creature-excited {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  20% { transform: translateY(-14px) rotate(-4deg) scale(1.07, 0.96); }
+  40% { transform: translateY(0px) scale(1.05, 0.93); }
+  60% { transform: translateY(-18px) rotate(4deg) scale(1.09, 0.97); }
+  80% { transform: translateY(0px) scale(1, 1); }
+}
+
+@keyframes creature-pet {
+  0% { transform: scale(1, 1); }
+  20% { transform: scale(1.16, 0.84) translateY(6px); }
+  50% { transform: scale(0.92, 1.12) translateY(-18px) rotate(-4deg); }
+  75% { transform: scale(1.06, 0.95) translateY(-4px) rotate(3deg); }
+  100% { transform: scale(1, 1) translateY(0px) rotate(0deg); }
+}
+
+@keyframes ambient-drift {
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0.35; }
+  50% { transform: translateY(-12px) translateX(6px) rotate(12deg); opacity: 0.85; }
+}
+
+@keyframes ambient-drift-alt {
+  0%, 100% { transform: translateY(0px) translateX(0px) scale(0.9); opacity: 0.3; }
+  50% { transform: translateY(-16px) translateX(-7px) scale(1.15); opacity: 0.8; }
+}
+
+@keyframes heart-float {
+  0% { opacity: 0; transform: translate(0, 6px) scale(0.5); }
+  20% { opacity: 1; transform: translate(var(--hx, 0px), -14px) scale(1.15); }
+  100% { opacity: 0; transform: translate(var(--hx, 0px), -58px) scale(0.9); }
+}
+
+@keyframes particle-fly {
+  0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--px, 0px), var(--py, -40px)) scale(0.3) rotate(var(--pr, 120deg)); }
+}
+
+@keyframes xp-float {
+  0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+  20% { opacity: 1; transform: translateY(-6px) scale(1.08); }
+  80% { opacity: 1; transform: translateY(-30px) scale(1); }
+  100% { opacity: 0; transform: translateY(-48px) scale(0.92); }
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0.75); }
+  45% { transform: scale(1.22); }
+  75% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+@keyframes chest-shake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  12% { transform: rotate(-6deg) scale(1.04); }
+  24% { transform: rotate(6deg) scale(1.07); }
+  36% { transform: rotate(-7deg) scale(1.09); }
+  48% { transform: rotate(7deg) scale(1.09); }
+  60% { transform: rotate(-5deg) scale(1.06); }
+  74% { transform: rotate(5deg) scale(1.04); }
+  88% { transform: rotate(-2deg) scale(1.02); }
+}
+
+@keyframes chest-burst {
+  0% { opacity: 0; transform: scale(0.55) translateY(20px); }
+  60% { opacity: 1; transform: scale(1.06) translateY(-8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0px); }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0px) scale(1); }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.94) translateY(14px); }
+  to { opacity: 1; transform: scale(1) translateY(0px); }
+}
+
+.animate-creature-idle {
+  animation: creature-idle 3.4s ease-in-out infinite;
+}
+
+.animate-creature-happy {
+  animation: creature-happy 1.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-creature-celebrating {
+  animation: creature-excited 0.95s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-creature-sleepy {
+  animation: creature-sleepy 4.6s ease-in-out infinite;
+}
+
+.animate-creature-pet {
+  animation: creature-pet 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 4.2s ease-in-out infinite;
+}
+
+.animate-ambient-drift-alt {
+  animation: ambient-drift-alt 5.1s ease-in-out infinite;
+}
+
+.animate-heart-float {
+  animation: heart-float 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-particle-fly {
+  animation: particle-fly 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-xp-float {
+  animation: xp-float 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-check-pop {
+  animation: check-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-chest-shake {
+  animation: chest-shake 0.85s ease-in-out infinite;
+}
+
+.animate-chest-burst {
+  animation: chest-burst 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 2.4s ease-in-out infinite;
+}
+
+.animate-panel-in {
+  animation: panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-in {
+  animation: modal-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 90ms; }
+.stagger-3 { animation-delay: 140ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-creature-idle,
+  .animate-creature-happy,
+  .animate-creature-celebrating,
+  .animate-creature-sleepy,
+  .animate-creature-pet,
+  .animate-ambient-drift,
+  .animate-ambient-drift-alt,
+  .animate-heart-float,
+  .animate-particle-fly,
+  .animate-xp-float,
+  .animate-check-pop,
+  .animate-chest-shake,
+  .animate-chest-burst,
+  .animate-gentle-pulse,
+  .animate-panel-in,
+  .animate-modal-in {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-line);
+  border-radius: 999px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
